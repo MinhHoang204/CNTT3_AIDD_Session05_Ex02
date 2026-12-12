@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Phòng họp v2 — Đặt Phòng Họp</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#d8e3fb",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface": "#f8f9ff",
+            "inverse-surface": "#213145",
+            "surface-bright": "#f8f9ff",
+            "surface-container-high": "#dce9ff",
+            "tertiary-container": "#005ba0",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "outline": "#906f6c",
+            "on-secondary-fixed-variant": "#3c475a",
+            "on-background": "#0b1c30",
+            "on-surface-variant": "#5b403d",
+            "secondary": "#545f73",
+            "surface-variant": "#d3e4fe",
+            "surface-tint": "#ba191f",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d3e4fe",
+            "surface-dim": "#cbdbf5",
+            "surface-container": "#e5eeff",
+            "on-primary-fixed": "#410003",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "primary": "#8a000e",
+            "on-primary-fixed-variant": "#93000f",
+            "on-secondary-fixed": "#111c2d",
+            "on-tertiary-fixed-variant": "#004881",
+            "on-secondary-container": "#586377",
+            "secondary-container": "#d5e0f8",
+            "tertiary-fixed-dim": "#a2c9ff",
+            "primary-fixed-dim": "#ffb3ac",
+            "secondary-fixed-dim": "#bcc7de",
+            "surface-container-low": "#eff4ff",
+            "tertiary-fixed": "#d3e4ff",
+            "inverse-primary": "#ffb3ac",
+            "on-tertiary-container": "#b4d3ff",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed": "#ffdad6",
+            "on-primary-container": "#ffc2bc",
+            "primary-container": "#b3121b",
+            "background": "#f8f9ff",
+            "tertiary": "#004379",
+            "on-surface": "#0b1c30",
+            "on-tertiary-fixed": "#001c38",
+            "outline-variant": "#e4beba"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Be Vietnam Pro"],
+            "label-sm": ["Be Vietnam Pro"],
+            "body-sm": ["Be Vietnam Pro"],
+            "headline-lg": ["Be Vietnam Pro"],
+            "headline-md": ["Be Vietnam Pro"],
+            "body-lg": ["Be Vietnam Pro"],
+            "title-lg": ["Be Vietnam Pro"],
+            "title-md": ["Be Vietnam Pro"],
+            "headline-sm": ["Be Vietnam Pro"],
+            "label-lg": ["Be Vietnam Pro"],
+            "label-md": ["Be Vietnam Pro"],
+            "headline-lg-mobile": ["Be Vietnam Pro"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    .room-card {
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+    .room-card:hover {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen antialiased">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-30 docked full-width h-16 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 h-16">
+<!-- Left: Brand Logo & Primary Navigation -->
+<div class="flex items-center gap-10">
+<a class="flex items-center gap-2.5 text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight" href="#">
+<span class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">meeting_room</span>
+</span>
+<span>Đặt Phòng Họp</span>
+</a>
+<nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-7">
+<a class="font-label-lg text-label-lg border-b-2 border-primary-container dark:border-inverse-primary text-primary-container dark:text-inverse-primary font-semibold pb-1 pt-1 transition-all duration-150" href="#">
+            Phòng họp
+          </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pb-1 pt-1 px-2 rounded-lg hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container transition-all duration-150" href="#">
+            Lịch đặt phòng
+          </a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pb-1 pt-1 px-2 rounded-lg hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low dark:hover:bg-surface-container transition-all duration-150" href="#">
+            Tổng quan
+          </a>
+</nav>
+</div>
+<!-- Right: User Profile -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex flex-col items-end">
+<span class="font-label-lg text-label-lg text-on-surface">Nguyễn Minh Anh</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Quản lý vận hành</span>
+</div>
+<img alt="Ảnh đại diện người dùng" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="A clean, professional corporate headshot portrait of a friendly Vietnamese office manager in smart-casual attire, smiling warmly against a softly blurred bright modern office background. Natural daylight creates a crisp, approachable light-mode aesthetic with neutral slate and subtle warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ3FQzlCPRMwjWztwwkTe79oMySf2-yL1UPc_99dcyKnXTE8S83eegtsO6KX1zocVlh126nuXeM4YajSekWP7gbAK8recA0uvt1yuiup7S-7Z94Z01pSbTO41QEyRuFEljyVgl4ED3NjWIotp3yVkZs5nP3iZ0uErXAhV5o3kaQIEpFXxFHCH5R148eTgtoFPH6kr9K-uUYru21bHoxt9hmFIFi35u1q6r0jVud3D7eD7yFzn-C_qWJcbUFpSY_xU"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-6 py-8">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Phòng họp v2</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Chọn phòng họp phù hợp và đặt lịch nhanh chóng</p>
+</div>
+<!-- 3-Column Meeting Room Card Grid -->
+<section aria-label="Danh sách phòng họp" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: Phòng Họp Sao Mai -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Họp Sao Mai" class="w-full h-full object-cover" data-alt="A bright, minimalist 6-person modern corporate meeting room with a sleek light oak conference table, ergonomic charcoal chairs, and a wall-mounted display. Floor-to-ceiling glass walls let in soft natural daylight, creating a crisp light-mode aesthetic with clean white surfaces and subtle crimson accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOjdDlxKH0GROYE4RI8DUPAMJ-nizF3gHKEAYdlfFyVheuvHXaFVEpAY0FO4BYBRYV3YNy88yEFhGMm06XFcEqA50exmeCsm4cfJeaQijq0ahvIwubMLwpXwb_bXpCF7ANLsT_IYcOEiU8dOxerypVMgSIwvg5UmuOu1SeE-rRh7JX3YlI5TSe8AAySXABh_6I32sul8lkHKLTxWoAL3faMLqgMWC25k0Xhep4-DgS-SIMNgRqHkzfK7_G1W1RUMk"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Họp Sao Mai</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">
+              3 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 6 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+<!-- Card 2: Phòng Hội Thảo Titan -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Hội Thảo Titan" class="w-full h-full object-cover" data-alt="A spacious 20-person modern corporate seminar and conference room featuring a long minimalist white table, neat rows of ergonomic chairs, and dual large presentation screens. Bright, even overhead architectural lighting and glass partitions create a clean light-mode business environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo6TZdmR0bEgKvDmftsRFFz7o_GvjwjARDLBAG51xoMv7EkiAzDNHqtlz_zvkfZHbdBRFjw8KBX1k2WKFqNW6mg3hIdz90Tg0fFqmgtEeiQndV_ybPogFpOujbpPtYGGIK9F1XoUMz5z4rEqbZdm3BFOOnav35p4L5Bj7VH_YvyVbtbhHopfNk_q_QJVgqlF9BuqrclY75zbextW7wTsTaCM279THi-ce_B1lNpZwAjzKeCeJami4vQHpqx5WMlMQ"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Hội Thảo Titan</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">
+              5 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 20 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+<!-- Card 3: Phòng Sáng Tạo -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Sáng Tạo" class="w-full h-full object-cover" data-alt="A bright, airy 12-person creative collaboration room in a modern office, equipped with a large magnetic whiteboard, modular light-wood tables, and comfortable seating. Soft daylight and crisp white walls reflect a minimalist, energetic light-mode corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2zWZOSKe-Pq1wj-mj0nQuNW_q3_18NFs_q3eVCRmYqFC6N6EoxxtM3Ge2po7eWSRtEe72z0uhrNIOEHwKw1Nw-iJdtvWv9gZp3I87lfpTBAKFLqvfGz-5O6ZWo2Z46w5Pa5_0jy7ZBn0TGxeu_1UMQX9BoqJ4ep3VJ19o3RLp0g89cud4Rru7h4EN76Y8qj9dSBe_a8fgRbF0HjFHQcn1qNb9ctLDOniGw0Xr8z4fARTEDbRFf_ChuN86FvAU8Hw"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Sáng Tạo</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-low text-secondary">
+              0 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 12 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+<!-- Card 4: Phòng Điều Hành -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Điều Hành" class="w-full h-full object-cover" data-alt="An executive 8-person boardroom with a refined matte-finish conference table, high-back ergonomic chairs, and integrated video conferencing equipment. Soft natural light through sheer blinds highlights a calm, minimalist light-mode interior with subtle dark slate contrasts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRhqKFz1iy14ebZNrvuXlL9IPHGrKMtiSGS0csI1xlq3ZgHAi5QAk8Xe7Rl5YXD2e5U9tevO3UB4hu4JbuIyTG9lkAa3uxUO-7udSRJPNfu9YbVVrmMHHvIAkez0vsNAmdsJaPmpkRZKbzeVEqSJYK7Q1z6omM422FtG4BiQD9qFIozW1houqgGsoZoBhn8b8InAUPsq7zMRbouzVkjtgAckfrJeareqBN9eIBfUQI8L3prtRxn9rAP-UMH6sOw1E"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Điều Hành</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">
+              2 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 8 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+<!-- Card 5: Phòng Họp Nhanh -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Họp Nhanh" class="w-full h-full object-cover" data-alt="A compact, soundproof 4-person huddle room in a modern Vietnamese tech office, featuring a round white table, four minimalist chairs, and a wall-mounted monitor. Clean lines and bright, diffused lighting create an efficient light-mode workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO1UQXIOYIWTF-9wdktcaaTNWkT0bbOYnVr4Lna8evxug7SZ6UOFApA7p9Sav3NkxX5Xbh8oOyhLdgC8tpYmTWSBjCxQQUOr3jnCs9PCt9sqMm1J3Qo6bRzQ6Md2zHIPLQHTGqf6EnbmZ3qGuHpkiiE1YlMRH8O1nsqFc8KvYPEgfckvoBG3q25tQiEo1dkRrUk1_d4WpQh_yc7IMUaaTaxLdEcTrzpm3NtYHVrxe7bqn81XjJ2916RN3V-YomAL0"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Họp Nhanh</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">
+              1 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 4 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+<!-- Card 6: Phòng Tập Huấn -->
+<article class="room-card bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-4 flex flex-col justify-between hover:border-outline">
+<div>
+<div class="aspect-video w-full rounded-lg overflow-hidden mb-4 bg-surface-container-low">
+<img alt="Phòng Tập Huấn" class="w-full h-full object-cover" data-alt="A large 30-person corporate training room arranged in a clean classroom layout with white modular desks, ergonomic chairs, and a wide projection screen at the front. Bright architectural lighting and pale neutral surfaces maintain a crisp light-mode aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMwa289og45nirWv1lK1kM2RPX4KJuCEQMygEtcFozI6tF_zdCb6Q_8coDSqPDtm9fpHttU6-DCzgeP3y0h9rvNrJrcnHKgg95o4GL5xCYUGtPulg7iSDqRpgu9saLQmPn3bEOcgIg8ya6JgtS95wEaW3UUirkAyrkVxC1oe8in7TzbCOV13-8lzLjZBK_pEIN9hreeENh1l_Nv-9W6CpIaYskC-eEOJeHV-OVH_Wdk5px9Tf_eaZKxJJ7w_YkmiA"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h2 class="font-title-md text-title-md text-on-surface">Phòng Tập Huấn</h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">
+              2 lịch hôm nay
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-md text-body-md mb-5">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Sức chứa: 30 người</span>
+</div>
+</div>
+<button class="w-full h-10 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-150 flex items-center justify-center" type="button">
+          Đặt phòng này
+        </button>
+</article>
+</section>
+</main>
+</body></html>
